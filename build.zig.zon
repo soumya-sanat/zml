@@ -1,0 +1,16 @@
+.{
+    .name = .zml,
+    .version = "0.0.1",
+    .fingerprint = 0x32700c0d38c25d9c,
+    .minimum_zig_version = "0.15.1",
+
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        // For example...
+        // "LICENSE",
+        "README.md",
+    },
+}
