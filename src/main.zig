@@ -7,7 +7,17 @@ pub fn main() !void {
     const my_dtype = zml.DType.f32;
     print("Selected data type:{},size:{} bytes\n", .{ my_dtype, my_dtype.sizeOf() });
 
-    print("3 + 7 ={}\n", .{zml.add(3, 7)});
 
-    try zml.bufferedPrint();
+    const allocator = std.heap.page_allocator;
+
+    std.debug.print("Creating a 2x3 tensor...\n", .{});
+
+    var tensor = try zml.Tensor.init(allocator, &.{ 2, 3 }, zml.DType.f32);
+    defer tensor.deinit();
+
+    std.debug.print("Tensor shape: {any}\n", .{tensor.shape});
+    std.debug.print("Tensor strides: {any}\n", .{tensor.strides});
+    std.debug.print("Number of elements: {}\n", .{tensor.numElements()});
+    std.debug.print("Total bytes: {}\n", .{tensor.nbytes()});
+    std.debug.print("Is contiguous: {}\n", .{tensor.isContiguous()});
 }
